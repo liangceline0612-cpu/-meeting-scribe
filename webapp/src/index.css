@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --color-page: 9 9 11;
+  --color-surface: 9 9 11;
+  --color-surface-raised: 24 24 27;
+  --color-surface-border: 39 39 42;
+  --color-ink: 250 250 250;
+  --color-ink-secondary: 212 212 216;
+  --color-ink-muted: 161 161 170;
+  --color-ink-faint: 113 113 122;
+  --color-on-primary: 9 9 11;
+  --color-hover: 39 39 42;
+  --color-hover-strong: 39 39 42;
+  --color-hint-bg: 24 24 27;
+  --color-alert-bg: 24 24 27;
+  --color-alert-border: 63 63 70;
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+  --color-page: 247 247 247;
+  --color-surface: 250 250 250;
+  --color-surface-raised: 255 255 255;
+  --color-surface-border: 228 228 231;
+  --color-ink: 24 24 27;
+  --color-ink-secondary: 82 82 91;
+  --color-ink-muted: 113 113 122;
+  --color-ink-faint: 161 161 170;
+  --color-on-primary: 250 250 250;
+  --color-hover: 244 244 245;
+  --color-hover-strong: 244 244 245;
+  --color-hint-bg: 244 244 245;
+  --color-alert-bg: 244 244 245;
+  --color-alert-border: 212 212 216;
+}
+
+body {
+  font-family:
+    'PingFang SC',
+    'Microsoft YaHei',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: rgb(var(--color-ink));
+  background: rgb(var(--color-page));
+}
+
+/**
+ * 桌面：与 Electron 窗口一致 1100×760，居中留白
+ * 手机：铺满视口，可纵向滚动
+ */
+.desktop-canvas {
+  display: flex;
+  min-height: 100%;
+  min-height: 100dvh;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: rgb(var(--color-page));
+}
+
+.desktop-frame {
+  display: flex;
+  width: 1100px;
+  height: 760px;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgb(var(--color-surface-border));
+  border-radius: 0.5rem;
+  background: rgb(var(--color-surface-raised));
+  color: rgb(var(--color-ink));
+  box-shadow: 0 1px 2px rgb(24 24 27 / 0.06);
+}
+
+@media (min-width: 769px) {
+  .web-header__nav {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .desktop-canvas {
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 0;
+    min-height: 100dvh;
+  }
+
+  .desktop-frame {
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    min-height: 100dvh;
+    box-shadow: none;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  .web-header {
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    padding: max(0.75rem, env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px))
+      0.75rem max(1rem, env(safe-area-inset-left, 0px));
+  }
+
+  .web-header__actions {
+    margin-left: auto;
+  }
+
+  .web-header__nav {
+    order: 3;
+    width: 100%;
+  }
+
+  .web-header__tab {
+    flex: 1;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    text-align: center;
+  }
+
+  .web-header__tagline {
+    display: none;
+  }
+
+  .desktop-frame > main {
+    padding: 1rem;
+  }
+
+  .history-layout {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .history-sidebar {
+    width: 100%;
+    max-height: 38vh;
+  }
+
+  .settings-page {
+    width: 100%;
+    min-width: 0;
+    padding-bottom: 2rem;
+  }
+
+  .settings-page > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1.5rem;
+  }
+}
+
+@layer components {
+  .history-layout {
+    @apply flex h-full gap-4;
+  }
+
+  .history-sidebar {
+    @apply card w-72 shrink-0 overflow-y-auto;
+  }
+
+  .settings-page {
+    @apply mx-auto max-w-2xl space-y-8 pb-10;
+  }
+
+  .btn-primary {
+    @apply rounded-md bg-ink px-6 py-2.5 text-sm font-medium text-on-primary transition hover:bg-ink/90 disabled:cursor-not-allowed;
+  }
+
+  html[data-theme='light'] .btn-primary:disabled {
+    @apply bg-ink-muted text-on-primary opacity-100;
+  }
+
+  html[data-theme='dark'] .btn-primary:disabled {
+    @apply opacity-40;
+  }
+
+  .btn-secondary {
+    @apply rounded-md border border-surface-border bg-surface-raised px-4 py-2.5 text-sm text-ink-secondary transition hover:border-ink/20 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  html[data-theme='dark'] .btn-secondary:hover:not(:disabled) {
+    @apply bg-zinc-800;
+  }
+
+  html[data-theme='light'] .btn-secondary:hover:not(:disabled) {
+    @apply bg-neutral-50;
+  }
+
+  .btn-outline {
+    @apply rounded-md border border-ink/80 bg-transparent px-4 py-2.5 text-sm font-medium text-ink transition hover:bg-ink hover:text-on-primary disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-ghost {
+    @apply rounded-md px-3 py-2 text-sm text-ink-muted transition hover:text-ink;
+  }
+
+  html[data-theme='dark'] .btn-ghost:hover {
+    @apply bg-zinc-800;
+  }
+
+  html[data-theme='light'] .btn-ghost:hover {
+    @apply bg-neutral-100;
+  }
+
+  .card {
+    @apply rounded-lg border border-surface-border bg-surface-raised;
+  }
+
+  .input-field {
+    @apply w-full rounded-md border border-surface-border bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-faint focus:border-ink/30 focus:outline-none focus:ring-2 focus:ring-ink/10;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-xs font-medium tracking-wide text-ink-muted;
+  }
+
+  .hint-box {
+    @apply rounded-lg border border-surface-border px-4 py-3 text-sm leading-relaxed text-ink-secondary;
+    background: rgb(var(--color-hint-bg));
+  }
+
+  .alert-error {
+    @apply rounded-lg px-4 py-3 text-sm text-ink-secondary whitespace-pre-wrap;
+    background: rgb(var(--color-alert-bg));
+    border: 1px solid rgb(var(--color-alert-border));
+  }
+
+  .list-item-interactive {
+    @apply transition;
+  }
+
+  html[data-theme='dark'] .list-item-interactive:hover {
+    @apply bg-zinc-800/60;
+  }
+
+  html[data-theme='light'] .list-item-interactive:hover {
+    @apply bg-neutral-50;
+  }
+
+  .list-item-selected {
+    background: rgb(var(--color-hover-strong));
+  }
+}

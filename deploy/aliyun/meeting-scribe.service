@@ -1,0 +1,15 @@
+[Unit]
+Description=AI课代表 Web (landing page)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/var/www/meeting-scribe
+ExecStart=/usr/bin/node server/production.mjs
+Restart=always
+RestartSec=5
+Environment=PORT=5175
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target

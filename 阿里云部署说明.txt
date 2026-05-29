@@ -1,0 +1,66 @@
+AI课代表 — 阿里云部署说明（与 AI 求职助手同一套流程）
+====================================================
+
+目标：获得公网链接，任何人可打开介绍页并下载 Windows 安装包。
+
+说明：课代表是桌面软件，公网页面为「介绍 + 下载」；完整功能需安装客户端。
+
+推荐：与求职助手共用轻量服务器 101.201.233.40（Ubuntu），或新建实例。
+
+一、购买与放行端口（新服务器时）
+------------------------
+1. 阿里云控制台 → 轻量 / ECS → Ubuntu 22.04
+2. 记下公网 IP
+3. 防火墙放行：22、80、443（可选）
+
+二、本机打包（Windows）
+------------------------
+1. 双击：部署到阿里云.bat
+2. 生成 deploy-aliyun.zip（含 web、server、deploy）
+
+三、上传到服务器
+------------------------
+方式 A — 阿里云 Workbench 上传 deploy-aliyun.zip 到 /root/
+
+方式 B — 本机 scp：
+  scp deploy-aliyun.zip root@101.201.233.40:/root/
+
+四、一键安装（服务器终端）
+------------------------
+见 服务器安装命令.txt（复制粘贴即可）
+
+安装后访问：
+  http://101.201.233.40/meeting-scribe/
+  http://lxling.top/meeting-scribe/   （域名解析后）
+
+求职助手仍在：
+  http://101.201.233.40/
+  http://lxling.top/
+
+五、发布 Windows 安装包
+------------------------
+1. 本机运行 build-dist.ps1
+2. 上传到 GitHub Releases（见 发布安装包说明.txt）
+3. 介绍页会自动拉取最新 .exe 下载地址
+
+六、更新网页
+------------------------
+本机重新运行 部署到阿里云.bat → 上传 zip → 服务器：
+  cd /root && unzip -o deploy-aliyun.zip -d meeting-scribe
+  sudo cp -r /root/meeting-scribe/* /var/www/meeting-scribe/
+  sudo systemctl restart meeting-scribe
+
+七、常用命令（服务器）
+------------------------
+  sudo systemctl status meeting-scribe
+  sudo systemctl restart meeting-scribe
+  sudo journalctl -u meeting-scribe -f
+
+八、与 Vercel 的区别
+------------------------
+| 方式     | 链接示例                              |
+|----------|---------------------------------------|
+| 阿里云   | http://IP/meeting-scribe/（长期自用） |
+| Vercel   | https://xxx.vercel.app（可选）        |
+
+费用：与求职助手共用服务器时无额外实例费用。

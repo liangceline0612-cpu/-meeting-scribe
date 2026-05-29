@@ -1,0 +1,30 @@
+AI课代表 — 发布 Windows 安装包（供公网下载页使用）
+================================================
+
+公网介绍页会从 GitHub Releases 自动读取最新安装包链接。
+仓库地址：https://github.com/liangceline0612-cpu/meeting-scribe
+
+一、本地打包
+------------------------
+1. 进入 meeting-scribe 文件夹
+2. 双击或在 PowerShell 运行：.\build-dist.ps1
+3. 在 release\ 下找到 *Setup*.exe（或 win-unpacked 里的 AI课代表.exe）
+
+二、上传到 GitHub Releases
+------------------------
+1. 打开 https://github.com/liangceline0612-cpu/meeting-scribe/releases
+2. 点击「Create a new release」
+3. Tag：例如 v1.0.0
+4. Title：AI课代表 v1.0.0
+5. 把 Setup 安装包拖到「Assets」区域上传
+6. 发布（Publish release）
+
+三、验证
+------------------------
+1. 打开你的 Vercel 公网链接
+2. 下载按钮应显示版本号，点击可下载 .exe
+3. 若尚未发布 Release，按钮会跳转到 Releases 列表页
+
+四、安装包较大时
+------------------------
+GitHub 单文件建议小于 2GB；若超限可改用网盘，并手动改 web\site.js 里的下载地址。

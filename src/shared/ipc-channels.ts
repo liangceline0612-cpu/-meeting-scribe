@@ -1,0 +1,27 @@
+/** IPC 通道名 */
+export const IpcChannels = {
+  GET_DESKTOP_SOURCE: 'get-desktop-source',
+  START_RECORDING: 'start-recording',
+  STOP_RECORDING: 'stop-recording',
+  AUDIO_CHUNK: 'audio-chunk',
+  TRANSCRIPT_CHUNK: 'transcript-chunk',
+  RECORDING_ERROR: 'recording-error',
+  RECORDING_STATUS: 'recording-status',
+  GET_CONFIG: 'get-config',
+  SAVE_CONFIG: 'save-config',
+  TEST_STT: 'test-stt',
+  TEST_LLM: 'test-llm',
+  SUMMARIZE: 'summarize',
+  GET_SESSIONS: 'get-sessions',
+  GET_SESSION: 'get-session',
+  DELETE_SESSION: 'delete-session',
+  EXPORT_SESSION: 'export-session',
+  APPEND_TRANSCRIPT: 'append-transcript',
+  ENSURE_VOSK_MODEL: 'ensure-vosk-model',
+  VOSK_MODEL_PROGRESS: 'vosk-model-progress',
+  OPEN_MODELS_FOLDER: 'open-models-folder',
+  OPEN_MANUAL_MODEL_PAGE: 'open-manual-model-page',
+  DISCARD_CURRENT_SESSION: 'discard-current-session',
+  LIST_OLLAMA_MODELS: 'list-ollama-models',
+  POLISH_TRANSCRIPT: 'polish-transcript'
+} as const

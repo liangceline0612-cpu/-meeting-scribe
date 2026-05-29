@@ -1,0 +1,43 @@
+{
+  "name": "meeting-scribe",
+  "version": "1.0.0",
+  "description": "AI课代表 - 系统音频实时转写与 AI 笔记",
+  "author": "AI课代表",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "dev:web": "vite --config webapp/vite.config.ts",
+    "build": "electron-vite build",
+    "build:web": "vite build --config webapp/vite.config.ts",
+    "preview": "electron-vite preview",
+    "dist": "npm run build && electron-builder --config electron-builder.yml",
+    "dist:win": "npm run build && electron-builder --win --config electron-builder.yml"
+  },
+  "dependencies": {
+    "@electron-toolkit/preload": "^3.0.1",
+    "@electron-toolkit/utils": "^3.0.0",
+    "date-fns": "^4.1.0",
+    "electron-store": "^8.2.0",
+    "microsoft-cognitiveservices-speech-sdk": "^1.42.0",
+    "vosk-browser": "^0.0.8",
+    "uuid": "^11.1.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@types/uuid": "^10.0.0",
+    "@types/ws": "^8.5.14",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "electron": "^34.2.0",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^3.0.0",
+    "postcss": "^8.5.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}

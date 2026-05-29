@@ -1,0 +1,33 @@
+appId: com.aikedaibiao.app
+productName: AI课代表
+copyright: Copyright © 2026
+# 使用 npm 已安装的 Electron，避免打包时从 GitHub 下载失败
+electronDist: node_modules/electron/dist
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**/*
+  - package.json
+asar: true
+electronDownload:
+  mirror: https://cdn.npmmirror.com/binaries/electron/
+win:
+  target:
+    - nsis
+  artifactName: ${productName}-${version}-Setup.${ext}
+  # 本地打包无需签名；避免 winCodeSign 解压符号链接导致权限错误
+  signAndEditExecutable: false
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  allowElevation: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: AI课代表
+  uninstallDisplayName: AI课代表
+  installerLanguages:
+    - zh_CN
+    - en_US
+  language: 2052
